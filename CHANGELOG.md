@@ -4,8 +4,8 @@
 
 - Updated the workspace SDK to `xfetch-plugin-api` 0.3.2; Rust plugins answer
   admin `describe` requests automatically.
-- `wasm-ip-geo` 0.2.1 and `wasm-pacman` 0.2.1 now answer admin `describe`
-  requests.
+- `wasm-ip-geo` 0.2.1, `wasm-pacman` 0.2.1 and `wasm-proc` 0.2.1 now answer
+  admin `describe` requests.
 - Expanded `.gitignore` for Python/build residue and documented the dev-branch PR workflow.
 
 ## 2026-11-17 — display-resolution 0.2.1
