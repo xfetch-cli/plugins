@@ -157,7 +157,7 @@
     {
       "name": "wasm-ip-geo",
       "description": "Public IP, location, network and timezone via ipapi.co (Python component)",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "kind": "info_provider",
       "runtime": "wasm",
       "guest_runtime": "component",
@@ -174,7 +174,7 @@
     {
       "name": "wasm-pacman",
       "description": "Package counts (repository vs AUR/foreign) from the local pacman database",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "kind": "info_provider",
       "runtime": "wasm",
       "guest_runtime": "core",

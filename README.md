@@ -12,6 +12,8 @@
   independently while preserving the same installation and runtime model.
 </p>
 
+<p><strong>Admin:</strong> Plugins using <code>xfetch-plugin-api</code> 0.3.2 answer admin <code>describe</code> requests automatically.</p>
+
 <h2>Install a Plugin</h2>
 
 <p>From the default remote repository:</p>

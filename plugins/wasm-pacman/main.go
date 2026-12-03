@@ -37,9 +37,15 @@ func xfetchFree(ptr, size uint32) {}
 
 // request mirrors the xfetch plugin protocol v1.
 type request struct {
-	Version uint32 `json:"version"`
-	Kind    string `json:"kind"`
-	Args    struct {
+	Version   uint32 `json:"version"`
+	Kind      string `json:"kind"`
+	Operation string `json:"operation"`
+	Admin     struct {
+		Name        string `json:"name"`
+		Version     string `json:"version"`
+		Description string `json:"description"`
+	} `json:"admin"`
+	Args struct {
 		Samples int `json:"samples"`
 	} `json:"args"`
 }
@@ -52,6 +58,16 @@ type response struct {
 func main() {
 	var req request
 	_ = json.NewDecoder(os.Stdin).Decode(&req)
+	if req.Operation == "describe" {
+		write(map[string]any{
+			"name":        req.Admin.Name,
+			"version":     req.Admin.Version,
+			"kind":        req.Kind,
+			"description": req.Admin.Description,
+			"options":     []string{"samples"},
+		})
+		return
+	}
 
 	total, err := countLines("-Qq")
 	if err != nil {
@@ -175,7 +191,7 @@ func firstLines(args []string, limit int) ([]string, error) {
 	return lines, scanner.Err()
 }
 
-func write(res response) {
+func write(res any) {
 	encoded, err := json.Marshal(res)
 	if err != nil {
 		os.Exit(1)
