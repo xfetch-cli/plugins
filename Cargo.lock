@@ -446,8 +446,6 @@ dependencies = [
 [[package]]
 name = "xfetch-api-common"
 version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d67a2db2341dd5b8d6ae933c35dcd75670b4379e206ac59ffc1f42c94021315d"
 dependencies = [
  "serde",
  "serde_json",
@@ -474,9 +472,7 @@ dependencies = [
 
 [[package]]
 name = "xfetch-plugin-api"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "79be6250101bee33db48a366b52d00284aa63f78017931f9237bf239a632dd14"
+version = "0.3.2"
 dependencies = [
  "serde",
  "serde_json",

@@ -19,6 +19,8 @@ class WitWorld:
 
     def run(self, request: str) -> str:
         payload = json.loads(request)
+        if payload.get("operation") == "describe":
+            return _describe(payload)
         args = payload.get("args") or {}
         fields = args.get("fields") or ["ip", "location", "org", "timezone"]
 
@@ -65,6 +67,19 @@ class WitWorld:
             lines.append("ip: no data")
 
         return _json_lines(lines)
+
+
+def _describe(payload):
+    admin = payload.get("admin") or {}
+    return json.dumps(
+        {
+            "name": admin.get("name", "xfetch-plugin-wasm-ip-geo"),
+            "version": admin.get("version", ""),
+            "kind": payload.get("kind", "info_provider"),
+            "description": admin.get("description", "Public IP information via ipapi.co"),
+            "options": ["fields"],
+        }
+    )
 
 
 def _json_lines(lines):
