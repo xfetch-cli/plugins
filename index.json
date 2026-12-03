@@ -191,7 +191,7 @@
     {
       "name": "wasm-proc",
       "description": "Load average, memory usage and uptime read from /proc (freestanding C)",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "kind": "info_provider",
       "runtime": "wasm",
       "guest_runtime": "core",
