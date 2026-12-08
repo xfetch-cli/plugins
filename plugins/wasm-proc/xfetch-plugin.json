@@ -9,7 +9,11 @@
   "artifact": "dist/wasm-proc.wasm",
   "capabilities": {
     "fs": [
-      { "host": "/proc", "guest": "/proc", "mode": "ro" }
+      {
+        "host": "/proc",
+        "guest": "/proc",
+        "mode": "ro"
+      }
     ]
   },
   "limits": {
@@ -17,5 +21,7 @@
     "memory_mb": 16,
     "output_kb": 16,
     "host_call_kb": 16
-  }
+  },
+  "artifact_url": "https://github.com/xfetch-cli/plugins/releases/download/wasm-wasm-proc-v0.2.1/wasm-proc.wasm",
+  "sha256": "3f8645595336030d218deaa6c7c78787ff8a5fb57a3934b4f5704c9f88dd33e6"
 }

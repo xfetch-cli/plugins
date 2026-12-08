@@ -9,7 +9,9 @@
   "artifact": "../../target/wasm32-wasip1/release/xfetch-plugin-wasm-crypto.wasm",
   "capabilities": {
     "http": {
-      "allow": ["https://api.coinbase.com/*"]
+      "allow": [
+        "https://api.coinbase.com/*"
+      ]
     }
   },
   "limits": {
@@ -17,5 +19,7 @@
     "memory_mb": 64,
     "output_kb": 64,
     "host_call_kb": 256
-  }
+  },
+  "artifact_url": "https://github.com/xfetch-cli/plugins/releases/download/wasm-wasm-crypto-v0.2.0/wasm-crypto.wasm",
+  "sha256": "f9fd9af7f3acfb8b70ef6d6007e1a27a515f47491e6cbc8cffcb6791d1dda6a6"
 }

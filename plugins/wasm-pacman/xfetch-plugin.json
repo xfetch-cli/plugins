@@ -9,7 +9,9 @@
   "artifact": "dist/wasm-pacman.wasm",
   "capabilities": {
     "exec": {
-      "allow": ["pacman"]
+      "allow": [
+        "pacman"
+      ]
     }
   },
   "limits": {
@@ -17,5 +19,7 @@
     "memory_mb": 256,
     "output_kb": 64,
     "host_call_kb": 2048
-  }
+  },
+  "artifact_url": "https://github.com/xfetch-cli/plugins/releases/download/wasm-wasm-pacman-v0.2.1/wasm-pacman.wasm",
+  "sha256": "3dc6d2bcb311a9be5dbb531696b15ae24dc865d29410ed6ac7b234ba7a7b9a2b"
 }
