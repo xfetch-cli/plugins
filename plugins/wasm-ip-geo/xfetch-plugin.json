@@ -9,7 +9,9 @@
   "artifact": "dist/wasm-ip-geo.wasm",
   "capabilities": {
     "http": {
-      "allow": ["https://ipapi.co/*"]
+      "allow": [
+        "https://ipapi.co/*"
+      ]
     }
   },
   "limits": {
@@ -17,5 +19,7 @@
     "memory_mb": 256,
     "output_kb": 128,
     "host_call_kb": 256
-  }
+  },
+  "artifact_url": "https://github.com/xfetch-cli/plugins/releases/download/wasm-wasm-ip-geo-v0.2.1/wasm-ip-geo.wasm",
+  "sha256": "e8ab194ac344d3b14d272725f12866aae27a77d78552aafd14625916edf0079a"
 }
