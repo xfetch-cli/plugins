@@ -1,0 +1,30 @@
+name: Wasm artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Branch that receives the artifact_url/sha256 manifest updates
+        required: false
+        default: dev
+        type: string
+  push:
+    branches: [dev]
+    paths:
+      - 'plugins/**'
+
+concurrency:
+  group: wasm-artifacts-${{ github.repository }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.head_commit == null || !contains(github.event.head_commit.message, '[wasm-artifacts]') }}
+    permissions:
+      contents: write
+    uses: xfetch-cli/.github/.github/workflows/wasm-artifacts.yml@main
+    with:
+      target_branch: ${{ github.event.inputs.target_branch || 'dev' }}
