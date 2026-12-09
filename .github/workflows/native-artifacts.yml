@@ -6,10 +6,10 @@ on:
       target_branch:
         description: Branch that receives the xfetch-artifacts.json updates
         required: false
-        default: dev
+        default: main
         type: string
   push:
-    branches: [dev]
+    branches: [main]
     paths:
       - 'plugins/**'
       - 'Cargo.toml'
@@ -30,4 +30,4 @@ jobs:
       contents: write
     uses: xfetch-cli/.github/.github/workflows/native-artifacts.yml@main
     with:
-      target_branch: ${{ github.event.inputs.target_branch || 'dev' }}
+      target_branch: ${{ github.event.inputs.target_branch || 'main' }}
