@@ -2,6 +2,10 @@
   "schema_version": 1,
   "kind": "plugin",
   "artifacts": {
+    "aarch64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-chocolatey-v0.2.0/chocolatey-aarch64-apple-darwin",
+      "sha256": "2bee3aaae35da485e22368310312ce1e69a6bbaad5a6a35503d0b4c94eba0f47"
+    },
     "aarch64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-chocolatey-v0.2.0/chocolatey-aarch64-unknown-linux-gnu",
       "sha256": "07c0fbbde5d2de9303acd10fd09195a5522083d0a800c6b1f92d5ed05493fe8b"
@@ -12,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-chocolatey-v0.2.0/chocolatey-x86_64-pc-windows-msvc",
-      "sha256": "be7350161ae9c5282865dd0959c1ebb8b2d813c76a3f188623ef40ccecf0d6ba"
+      "sha256": "e120f473a4b1c00e515496bff71c4044fa4764bd5c1b09357fbd047c1efffb79"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-chocolatey-v0.2.0/chocolatey-x86_64-unknown-linux-gnu",
