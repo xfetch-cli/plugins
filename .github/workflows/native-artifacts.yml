@@ -69,6 +69,8 @@ jobs:
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.build.rust_targets }}
 
       - name: Cache cargo
         uses: actions/cache@v6
@@ -104,6 +106,7 @@ jobs:
           BINARY: ${{ matrix.build.binary }}
           TRIPLE: ${{ matrix.build.triple }}
           EXT: ${{ matrix.build.ext }}
+          TARGET: ${{ matrix.build.cargo_target }}
           ASSET: ${{ matrix.build.asset }}
         run: bash scripts/native-artifacts.sh build
 

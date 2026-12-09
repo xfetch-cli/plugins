@@ -28,11 +28,11 @@ SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 GITHUB_OUTPUT="${GITHUB_OUTPUT:-/dev/null}"
 
 PLATFORMS_JSON='[
-  {"os":"ubuntu-latest","triple":"x86_64-unknown-linux-gnu","ext":""},
-  {"os":"ubuntu-24.04-arm","triple":"aarch64-unknown-linux-gnu","ext":""},
-  {"os":"macos-15-intel","triple":"x86_64-apple-darwin","ext":""},
-  {"os":"macos-latest","triple":"aarch64-apple-darwin","ext":""},
-  {"os":"windows-latest","triple":"x86_64-pc-windows-msvc","ext":".exe"}
+  {"os":"ubuntu-latest","triple":"x86_64-unknown-linux-gnu","ext":"","cargo_target":"","rust_targets":""},
+  {"os":"ubuntu-24.04-arm","triple":"aarch64-unknown-linux-gnu","ext":"","cargo_target":"","rust_targets":""},
+  {"os":"macos-15-intel","triple":"x86_64-apple-darwin","ext":"","cargo_target":"","rust_targets":""},
+  {"os":"macos-15-intel","triple":"aarch64-apple-darwin","ext":"","cargo_target":"aarch64-apple-darwin","rust_targets":"aarch64-apple-darwin"},
+  {"os":"windows-latest","triple":"x86_64-pc-windows-msvc","ext":".exe","cargo_target":"","rust_targets":""}
 ]'
 
 error() { echo "::error::$*"; }
@@ -118,6 +118,8 @@ plan() {
             "os": .os,
             "triple": .triple,
             "ext": .ext,
+            "cargo_target": .cargo_target,
+            "rust_targets": .rust_targets,
             "asset": ($addon.name + "-" + .triple)
           }]' <<<"$addons")"
 
@@ -165,16 +167,25 @@ build() {
     local triple="${TRIPLE:?TRIPLE is required}"
     local ext="${EXT:-}"
     local asset="${ASSET:?ASSET is required}"
+    local target="${TARGET:-}"
     local binary_path sha asset_path
 
     mkdir -p "$SHAS_DIR" "$TMP"
-    note "Building $name for $triple ($crate)."
-    if ! (cd "$REPO_DIR" && cargo build --release --locked -p "$crate"); then
-        error "$name: cargo build failed for $triple"
-        return 1
+    if [ -n "$target" ]; then
+        note "Building $name for $triple ($crate, cross target $target)."
+        if ! (cd "$REPO_DIR" && cargo build --release --locked --target "$target" -p "$crate"); then
+            error "$name: cargo build failed for $triple"
+            return 1
+        fi
+        binary_path="$REPO_DIR/target/$target/release/${binary}${ext}"
+    else
+        note "Building $name for $triple ($crate)."
+        if ! (cd "$REPO_DIR" && cargo build --release --locked -p "$crate"); then
+            error "$name: cargo build failed for $triple"
+            return 1
+        fi
+        binary_path="$REPO_DIR/target/release/${binary}${ext}"
     fi
-
-    binary_path="$REPO_DIR/target/release/${binary}${ext}"
     if [ ! -f "$binary_path" ]; then
         error "$name: built binary not found at $binary_path"
         return 1
@@ -294,10 +305,17 @@ for addon in addons:
         }
 
     current = json.loads(sidecar.read_text(encoding="utf-8"))
+    version_tag = f"/native-{addon['name']}-v{addon['version']}/"
+    preserved = {
+        target: entry
+        for target, entry in current.get("artifacts", {}).items()
+        if isinstance(entry, dict) and version_tag in str(entry.get("url", ""))
+    }
+    preserved.update(artifacts)
     updated = {
         "schema_version": 1,
         "kind": current.get("kind", addon["kind"]),
-        "artifacts": dict(sorted(artifacts.items())),
+        "artifacts": dict(sorted(preserved.items())),
     }
     if updated != current:
         sidecar.write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
@@ -329,23 +347,42 @@ PY
                     error "failed to push $pr_branch"
                     return 1
                 fi
-                local existing pr_url
+                local existing output attempt opened=0
                 existing="$(gh pr list --repo "$REPO_SLUG" --base main --head "$pr_branch" \
                     --state open --json number --jq '.[0].number' 2>/dev/null || true)"
                 if [ -n "$existing" ]; then
                     note "Updated existing sidecar PR #$existing."
                     printf 'Sidecar PR: #%s (updated)\n' "$existing" >> "$SUMMARY"
                 else
-                    pr_url="$(gh pr create --repo "$REPO_SLUG" --base main --head "$pr_branch" \
-                        --title "chore(native): update prebuilt artifact sidecars" \
-                        --body "Automated sidecar update from the Native artifacts workflow.
+                    for attempt in 1 2 3; do
+                        if output="$(gh pr create --repo "$REPO_SLUG" --base main --head "$pr_branch" \
+                            --title "chore(native): update prebuilt artifact sidecars" \
+                            --body "Automated sidecar update from the Native artifacts workflow.
 
-Merge this pull request to publish the prebuilt native artifacts on main.")" || {
-                        error "failed to open the sidecar pull request"
+Merge this pull request to publish the prebuilt native artifacts on main." 2>&1)"; then
+                            note "Opened sidecar PR: $output"
+                            printf 'Sidecar PR: %s\n' "$output" >> "$SUMMARY"
+                            opened=1
+                            break
+                        fi
+                        note "PR creation attempt $attempt failed: $output"
+                        existing="$(gh pr list --repo "$REPO_SLUG" --base main --head "$pr_branch" \
+                            --state open --json number --jq '.[0].number' 2>/dev/null || true)"
+                        if [ -n "$existing" ]; then
+                            note "Using existing sidecar PR #$existing."
+                            printf 'Sidecar PR: #%s\n' "$existing" >> "$SUMMARY"
+                            opened=1
+                            break
+                        fi
+                        if [ "$attempt" -lt 3 ]; then
+                            note "Retrying PR creation in 10 seconds..."
+                            sleep 10
+                        fi
+                    done
+                    if [ "$opened" -ne 1 ]; then
+                        error "failed to open the sidecar pull request after 3 attempts"
                         return 1
-                    }
-                    note "Opened sidecar PR: $pr_url"
-                    printf 'Sidecar PR: %s\n' "$pr_url" >> "$SUMMARY"
+                    fi
                 fi
             else
                 if ! git push origin "HEAD:$TARGET_BRANCH"; then
