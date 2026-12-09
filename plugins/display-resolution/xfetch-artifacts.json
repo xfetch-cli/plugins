@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "kind": "plugin",
-  "artifacts": {}
+  "artifacts": {
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-display-resolution-v0.2.1/display-resolution-aarch64-unknown-linux-gnu",
+      "sha256": "696f98347903b90ee4e51699502d7fcda9da129004dd09110d7fc3c103e71e0f"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-display-resolution-v0.2.1/display-resolution-x86_64-apple-darwin",
+      "sha256": "f81cb0d8a86e8c5fdc51e93cafe8640d67fc5105a68cbe01bcae3d03865b6109"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-display-resolution-v0.2.1/display-resolution-x86_64-pc-windows-msvc",
+      "sha256": "9f3cd0c3120195a66cc595d415f0d50fc78c038a431aed96d23ea2c80ad661a7"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-display-resolution-v0.2.1/display-resolution-x86_64-unknown-linux-gnu",
+      "sha256": "a3ea23e46d76d94db47b1a954f9e2e44b46c62c7fbee79e0076fa4506a945beb"
+    }
+  }
 }

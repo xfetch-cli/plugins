@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "kind": "plugin",
-  "artifacts": {}
+  "artifacts": {
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-gauges-v0.2.1/gauges-aarch64-unknown-linux-gnu",
+      "sha256": "5af54715c10617ae543179e6da8c8160d384c0431f2aae4800bfb1e7964187ec"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-gauges-v0.2.1/gauges-x86_64-apple-darwin",
+      "sha256": "8b414f5a813d644c35def8ad8f67b5088c35e52dc4024babc9b037703b752289"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-gauges-v0.2.1/gauges-x86_64-pc-windows-msvc",
+      "sha256": "c52384309d62425a0fc8ba824c1e60941a68d0d50533150039ef34d23c0aaf92"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-gauges-v0.2.1/gauges-x86_64-unknown-linux-gnu",
+      "sha256": "bfd203f9784576f17168772a5088babeac8d7b0d9ba4bc1fbfa4552e341c6f3e"
+    }
+  }
 }

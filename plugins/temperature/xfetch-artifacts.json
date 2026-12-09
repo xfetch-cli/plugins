@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "kind": "plugin",
-  "artifacts": {}
+  "artifacts": {
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-temperature-v0.2.0/temperature-aarch64-unknown-linux-gnu",
+      "sha256": "957bc23d5d16d9e8b705b4a577df39c221fa40384476e56c1238801dbf5e797c"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-temperature-v0.2.0/temperature-x86_64-apple-darwin",
+      "sha256": "d1ec04b16ab8754e11be044489f4352034abc8a02e6374ebb395f0bc1c2999e7"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-temperature-v0.2.0/temperature-x86_64-pc-windows-msvc",
+      "sha256": "4acf959c98085afc85f2606a31306f7bf55bfe6c0a2c08177ac5c121e6139b88"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-temperature-v0.2.0/temperature-x86_64-unknown-linux-gnu",
+      "sha256": "8f4cdb7ebcf286d99bb3bdb362343453a1b5f1abf91913f632c33dc23391afaa"
+    }
+  }
 }

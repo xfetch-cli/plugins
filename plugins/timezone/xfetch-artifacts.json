@@ -1,5 +1,14 @@
 {
   "schema_version": 1,
   "kind": "plugin",
-  "artifacts": {}
+  "artifacts": {
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-timezone-v0.2.0/timezone-aarch64-unknown-linux-gnu",
+      "sha256": "54a7ce322c94befc860659932aa7a5bbfea24e0aba59abc87b3ac172e1b2953d"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-timezone-v0.2.0/timezone-x86_64-unknown-linux-gnu",
+      "sha256": "915ab650d93a93ec50355fdd7923bfcd5a7d52f3b7a6631fe807b63d2b71c6a6"
+    }
+  }
 }

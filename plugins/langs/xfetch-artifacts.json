@@ -1,5 +1,26 @@
 {
   "schema_version": 1,
   "kind": "plugin",
-  "artifacts": {}
+  "artifacts": {
+    "aarch64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-aarch64-apple-darwin",
+      "sha256": "75e2c11086779e399817345da5214786aa4a585ca1c4e1c93928c18592298afa"
+    },
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-aarch64-unknown-linux-gnu",
+      "sha256": "15b1fc6d6c0f3dce40df8f9fe5669aa1bfb4a9f5546c44320bbf4954db2964c6"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-x86_64-apple-darwin",
+      "sha256": "c2e45c03011fddec03ab0f37e2e9880e15298fde50135c4bd07c61691146ef0d"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-x86_64-pc-windows-msvc",
+      "sha256": "f117c1dd73759043c27492530289a7f43d979f6da51a4457c005faa5529e41b0"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-x86_64-unknown-linux-gnu",
+      "sha256": "2c2b0c85fddec8c31820ab7efb1f578f018a3a7f38516044785a85073d3938b6"
+    }
+  }
 }

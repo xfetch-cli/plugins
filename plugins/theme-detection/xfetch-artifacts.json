@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "kind": "plugin",
-  "artifacts": {}
+  "artifacts": {
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-detection-v0.2.0/theme-detection-aarch64-unknown-linux-gnu",
+      "sha256": "493e912fe24915743017734c4730ffb9248eaf3318ac84b3925bfcee2490744e"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-detection-v0.2.0/theme-detection-x86_64-apple-darwin",
+      "sha256": "9e97b330c70c843a3df5dbc3b4c906e502b09f6b7f275d4682afafc28d77f65f"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-detection-v0.2.0/theme-detection-x86_64-pc-windows-msvc",
+      "sha256": "d367ec1536bc48ab49d74149427599af354c6dc88b7cbdd75263d6e2a82a1f25"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-detection-v0.2.0/theme-detection-x86_64-unknown-linux-gnu",
+      "sha256": "04fe032161d497866c3c1df84be243df5d32f501a0f00cd8e8803d64521e36b4"
+    }
+  }
 }
