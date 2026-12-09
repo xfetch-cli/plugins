@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "plugin",
+  "artifacts": {
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-github-stats-v0.2.0/github-stats-aarch64-unknown-linux-gnu",
+      "sha256": "00764edbe66e26cdc66bbb03bb73c1b4696d0b83276145f04bd03455eeab2716"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-github-stats-v0.2.0/github-stats-x86_64-apple-darwin",
+      "sha256": "fef91dc8b503704f515b853812d78be60f9262172e0920ef4a9a29ff9dad70e4"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-github-stats-v0.2.0/github-stats-x86_64-pc-windows-msvc",
+      "sha256": "3d92864824b36c6ebcd405fe838141ccddb66fab20d5e88a9e4de6bd4e0e09ce"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-github-stats-v0.2.0/github-stats-x86_64-unknown-linux-gnu",
+      "sha256": "3533eb1884180192edd1df160d1c1a8f2fb1ff91b0f354eb500dab0a4af403bd"
+    }
+  }
+}

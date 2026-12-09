@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "plugin",
+  "artifacts": {
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-animate-logo-v0.2.0/animate-logo-aarch64-unknown-linux-gnu",
+      "sha256": "b9549111a6f6d160c9168a12c146f5985d61121154b8e7a41988115d7f79283c"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-animate-logo-v0.2.0/animate-logo-x86_64-apple-darwin",
+      "sha256": "13d7e1593cf1207989638283bfea71780de0564a7945804e862ac5869e5d0aad"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-animate-logo-v0.2.0/animate-logo-x86_64-pc-windows-msvc",
+      "sha256": "4eee847ca8b1afc4d54dfcfa317b2a98180504d3a51a0c0e4ccd57b3bace69ea"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-animate-logo-v0.2.0/animate-logo-x86_64-unknown-linux-gnu",
+      "sha256": "ae027fbd72943820ba1d90e47faa7716cb61ad2b85e941b7160893bad33a01b6"
+    }
+  }
+}

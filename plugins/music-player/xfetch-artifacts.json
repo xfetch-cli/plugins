@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "plugin",
+  "artifacts": {
+    "aarch64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-music-player-v0.2.0/music-player-aarch64-apple-darwin",
+      "sha256": "e5bb5f24628743aac14a79b24166f145566fadc222826b62e058144e12474c2e"
+    },
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-music-player-v0.2.0/music-player-aarch64-unknown-linux-gnu",
+      "sha256": "5dfb15ad28571db2cabd96090bf69376960f0f874440eb601fb1dadb5095835f"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-music-player-v0.2.0/music-player-x86_64-apple-darwin",
+      "sha256": "1aef81dbfc15818c750f726ba64f09fd279dff9f3dcd5a8788690ead835f7f8e"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-music-player-v0.2.0/music-player-x86_64-pc-windows-msvc",
+      "sha256": "34faf62c76374b2ba67bf98c4c1f0f043cc61fd48c307f289b667e33b83f277a"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-music-player-v0.2.0/music-player-x86_64-unknown-linux-gnu",
+      "sha256": "cbce2a1d30a37fc1e81e0cfdb2dc4276c0d62b3b00b5311bb345e0063e79b729"
+    }
+  }
+}
