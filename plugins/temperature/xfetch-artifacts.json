@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-temperature-v0.2.0/temperature-x86_64-pc-windows-msvc",
-      "sha256": "92dcc15902df7a4ba93aca91fcddf8ab7053ff9a783a2e965c2084eee480f6f1"
+      "sha256": "52052eace8de671876d802247a8439982db760b2b5784f06a64f6102bf5a88b9"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-temperature-v0.2.0/temperature-x86_64-unknown-linux-gnu",

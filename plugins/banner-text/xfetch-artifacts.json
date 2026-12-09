@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-banner-text-v0.1.2/banner-text-x86_64-pc-windows-msvc",
-      "sha256": "5d00ae4c4816ae8e4583fe49beaf93c589713a93c55db1fe33bf2ae10f15dbc5"
+      "sha256": "44fc4a17d5c8ddc8170c6866152c34abd2e1644d0b2b3e4d8066b3a178f60a80"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-banner-text-v0.1.2/banner-text-x86_64-unknown-linux-gnu",

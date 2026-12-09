@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-weather-v0.2.0/weather-x86_64-pc-windows-msvc",
-      "sha256": "58cd97f306017d26d4b38b61f4cc58917515b855a4e01d90303e092f8c11554d"
+      "sha256": "6aa07a7c752d23635408a055f3bb6272bb789a14b777088f3d6ae09ba1d0e7cb"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-weather-v0.2.0/weather-x86_64-unknown-linux-gnu",

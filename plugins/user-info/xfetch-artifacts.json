@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-user-info-v0.2.0/user-info-x86_64-pc-windows-msvc",
-      "sha256": "51382aeeca3f90b5b25d24f0b1d054b3d0adc24f255c260de38cc22685b4af88"
+      "sha256": "aac2c142584b414ebafad71222f51aadc1255921398734bdf152c489f341e1b0"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-user-info-v0.2.0/user-info-x86_64-unknown-linux-gnu",
