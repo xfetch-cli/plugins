@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-09 — Native prebuilt artifacts
+
+- Added `xfetch-artifacts.json` to every native plugin. Each repository owns
+  its native artifact workflow and `scripts/native-artifacts.sh`: it builds
+  Linux x86_64/aarch64, macOS x86_64/aarch64 and Windows x86_64, publishes one
+  `native-<name>-v<version>` release per plugin, and pins each target URL +
+  SHA-256 in the sidecar.
+- Platform builds are independent: one failed or cancelled target no longer
+  fails the whole run, and finalize publishes the targets that succeeded.
+- Sidecar updates target `main` through the `native-artifacts/sidecars` bot
+  pull request because `main` is protected.
+- Updated `serde` to 1.0.230 after the 1.0.229 release was yanked.
+
 ## 2026-12-03 — SDK 0.3.2
 
 - Updated the workspace SDK to `xfetch-plugin-api` 0.3.2; Rust plugins answer
