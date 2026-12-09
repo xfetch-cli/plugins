@@ -2,6 +2,10 @@
   "schema_version": 1,
   "kind": "plugin",
   "artifacts": {
+    "aarch64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-manager-v0.2.1/theme-manager-aarch64-apple-darwin",
+      "sha256": "af0ee6705a8f6b1d28615071453dd541865b9d61ee2561110d2bff70119c1147"
+    },
     "aarch64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-manager-v0.2.1/theme-manager-aarch64-unknown-linux-gnu",
       "sha256": "edd5e0a66bb3c82fb1441ff79f12f40e6a500b5f1e2533301a54862e02ad6889"
@@ -12,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-manager-v0.2.1/theme-manager-x86_64-pc-windows-msvc",
-      "sha256": "f11519bb2b972458e3fa21e009cf1bbe99364534b9c59ec967f87b5d8b997bfe"
+      "sha256": "9435275ffa1159d9b9ad61e8b19c1798d7040b2493c45181a160c6ef9939058a"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-manager-v0.2.1/theme-manager-x86_64-unknown-linux-gnu",

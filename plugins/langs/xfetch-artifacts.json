@@ -4,7 +4,7 @@
   "artifacts": {
     "aarch64-apple-darwin": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-aarch64-apple-darwin",
-      "sha256": "75e2c11086779e399817345da5214786aa4a585ca1c4e1c93928c18592298afa"
+      "sha256": "a0ec90d4022ef3a7e476dea5439c2f2343c066a946a145e207fa36046f7ae91d"
     },
     "aarch64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-aarch64-unknown-linux-gnu",
@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-x86_64-pc-windows-msvc",
-      "sha256": "f117c1dd73759043c27492530289a7f43d979f6da51a4457c005faa5529e41b0"
+      "sha256": "50193f3f961cce08030dc6586ef89bf4b0794c5212afc9b2c465bb16a74d3369"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-x86_64-unknown-linux-gnu",

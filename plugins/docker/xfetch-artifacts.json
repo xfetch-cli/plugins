@@ -2,6 +2,10 @@
   "schema_version": 1,
   "kind": "plugin",
   "artifacts": {
+    "aarch64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-docker-v0.2.0/docker-aarch64-apple-darwin",
+      "sha256": "be1013fbfa620fc8e525043de4920a7a5e4d1d5e8cc21a1b80fc048cb1f3d2be"
+    },
     "aarch64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-docker-v0.2.0/docker-aarch64-unknown-linux-gnu",
       "sha256": "181442fcb695d1e951349eadf373cb3eeafae11b84b964c74893e373943fa826"
@@ -12,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-docker-v0.2.0/docker-x86_64-pc-windows-msvc",
-      "sha256": "86ec9021c28799488edc96eb7cff94194303e6618ade8e74e86ba02996c4d852"
+      "sha256": "65cafa220bbacf22d95ecac7bcb15e3ff0668c406fbea8d8c0ae4867ddfaee39"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-docker-v0.2.0/docker-x86_64-unknown-linux-gnu",

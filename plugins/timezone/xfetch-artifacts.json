@@ -2,9 +2,21 @@
   "schema_version": 1,
   "kind": "plugin",
   "artifacts": {
+    "aarch64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-timezone-v0.2.0/timezone-aarch64-apple-darwin",
+      "sha256": "23ef1fcb6742ea16aa71ff37cfd30bac5840179b4b050f40ed05517e62832c83"
+    },
     "aarch64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-timezone-v0.2.0/timezone-aarch64-unknown-linux-gnu",
       "sha256": "54a7ce322c94befc860659932aa7a5bbfea24e0aba59abc87b3ac172e1b2953d"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-timezone-v0.2.0/timezone-x86_64-apple-darwin",
+      "sha256": "b57d7623d214172b10b8ca3b5be76d62749ce56f20e3045768beac28c26af077"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-timezone-v0.2.0/timezone-x86_64-pc-windows-msvc",
+      "sha256": "1c8808ec1c9dbd436a9950673d6520d1c0a3407950fdf5ad31ee4c4b1504914c"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-timezone-v0.2.0/timezone-x86_64-unknown-linux-gnu",

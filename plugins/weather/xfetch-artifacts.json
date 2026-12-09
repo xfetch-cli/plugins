@@ -1,5 +1,26 @@
 {
   "schema_version": 1,
   "kind": "plugin",
-  "artifacts": {}
+  "artifacts": {
+    "aarch64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-weather-v0.2.0/weather-aarch64-apple-darwin",
+      "sha256": "68ce1438525992f0f014babfd66df3d2edb7ada2f199bacd24c445511470e471"
+    },
+    "aarch64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-weather-v0.2.0/weather-aarch64-unknown-linux-gnu",
+      "sha256": "7c429443fe9b7999f7400b18a31495fe5778dfacdd0ca60ee37b1479411aba38"
+    },
+    "x86_64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-weather-v0.2.0/weather-x86_64-apple-darwin",
+      "sha256": "4663d26f8e3e66b761a9508958edca9f8c62c5611e7d0cd0c142220d2fa63218"
+    },
+    "x86_64-pc-windows-msvc": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-weather-v0.2.0/weather-x86_64-pc-windows-msvc",
+      "sha256": "58cd97f306017d26d4b38b61f4cc58917515b855a4e01d90303e092f8c11554d"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-weather-v0.2.0/weather-x86_64-unknown-linux-gnu",
+      "sha256": "4e9478301a5782aafd0b420b3e4484bb42ef47de264dba6f8103f2db71c7f813"
+    }
+  }
 }
