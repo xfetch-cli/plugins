@@ -13,6 +13,12 @@
   pull request because `main` is protected.
 - Updated `serde` to 1.0.230 after the 1.0.229 release was yanked.
 
+
+- aarch64 macOS artifacts are cross-compiled on the Intel macOS runner, so the
+  workflow no longer depends on the constrained macOS arm64 hosted runner
+  pool. Sidecar PR creation retries transient GitHub API errors and preserves
+  previously published targets for the same version when a run is partial.
+
 ## 2026-12-03 — SDK 0.3.2
 
 - Updated the workspace SDK to `xfetch-plugin-api` 0.3.2; Rust plugins answer
