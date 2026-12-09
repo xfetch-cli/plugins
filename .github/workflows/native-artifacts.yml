@@ -15,6 +15,7 @@ on:
       - 'Cargo.toml'
       - 'Cargo.lock'
       - '.github/workflows/native-artifacts.yml'
+      - 'scripts/native-artifacts.sh'
 
 concurrency:
   group: native-artifacts-${{ github.repository }}
@@ -22,12 +23,128 @@ concurrency:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
-  publish:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.head_commit == null || !contains(github.event.head_commit.message, '[native-artifacts]') }}
+  plan:
+    name: Plan native artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      addons: ${{ steps.plan.outputs.addons }}
+      builds: ${{ steps.plan.outputs.builds }}
+      has_addons: ${{ steps.plan.outputs.has_addons }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Plan native addons
+        id: plan
+        env:
+          REPO_DIR: ${{ github.workspace }}
+          REPO_SLUG: ${{ github.repository }}
+        run: bash scripts/native-artifacts.sh plan
+
+  build:
+    name: ${{ matrix.build.name }} (${{ matrix.build.triple }})
+    needs: plan
+    if: needs.plan.outputs.has_addons == 'true'
+    runs-on: ${{ matrix.build.os }}
+    timeout-minutes: 30
+    continue-on-error: true
     permissions:
       contents: write
-    uses: xfetch-cli/.github/.github/workflows/native-artifacts.yml@main
-    with:
-      target_branch: ${{ github.event.inputs.target_branch || 'main' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        build: ${{ fromJSON(needs.plan.outputs.builds) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: native-${{ runner.os }}-${{ runner.arch }}-${{ github.repository }}-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            native-${{ runner.os }}-${{ runner.arch }}-${{ github.repository }}-
+
+      - name: Ensure release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_DIR: ${{ github.workspace }}
+          REPO_SLUG: ${{ github.repository }}
+          ADDON_NAME: ${{ matrix.build.name }}
+          ADDON_VERSION: ${{ matrix.build.version }}
+          ADDON_TAG: ${{ matrix.build.tag }}
+        run: bash scripts/native-artifacts.sh release
+
+      - name: Build and publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_DIR: ${{ github.workspace }}
+          REPO_SLUG: ${{ github.repository }}
+          ADDON_NAME: ${{ matrix.build.name }}
+          ADDON_TAG: ${{ matrix.build.tag }}
+          CRATE: ${{ matrix.build.crate }}
+          BINARY: ${{ matrix.build.binary }}
+          TRIPLE: ${{ matrix.build.triple }}
+          EXT: ${{ matrix.build.ext }}
+          ASSET: ${{ matrix.build.asset }}
+        run: bash scripts/native-artifacts.sh build
+
+      - name: Upload digest
+        uses: actions/upload-artifact@v7
+        with:
+          name: sha-${{ matrix.build.asset }}
+          path: ${{ runner.temp }}/native-artifacts/shas/${{ matrix.build.asset }}.sha
+          if-no-files-found: error
+
+  finalize:
+    name: Update artifact sidecars
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.has_addons == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      updated: ${{ steps.finalize.outputs.updated }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download digests
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: sha-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/native-artifacts/shas
+
+      - name: Finalize artifact sidecars
+        id: finalize
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_DIR: ${{ github.workspace }}
+          REPO_SLUG: ${{ github.repository }}
+          TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'main' }}
+          ADDONS_JSON: ${{ needs.plan.outputs.addons }}
+        run: bash scripts/native-artifacts.sh finalize
