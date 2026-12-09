@@ -2,6 +2,10 @@
   "schema_version": 1,
   "kind": "plugin",
   "artifacts": {
+    "aarch64-apple-darwin": {
+      "url": "https://github.com/xfetch-cli/plugins/releases/download/native-banner-text-v0.1.2/banner-text-aarch64-apple-darwin",
+      "sha256": "8057b9bb35e3da8e57583ef51f49658f5e218eb6508a1120d0c2f69a327e3ad0"
+    },
     "aarch64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-banner-text-v0.1.2/banner-text-aarch64-unknown-linux-gnu",
       "sha256": "7644764f4f823e2ed8b20655bfa314a59a289833c0c58ac1e21bd9ccb4f79e70"
@@ -12,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-banner-text-v0.1.2/banner-text-x86_64-pc-windows-msvc",
-      "sha256": "875a8b7a025d09a2140b7b27560bf3c38c2ca2b78b368b77f8d9abf0b397cb7f"
+      "sha256": "5d00ae4c4816ae8e4583fe49beaf93c589713a93c55db1fe33bf2ae10f15dbc5"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-banner-text-v0.1.2/banner-text-x86_64-unknown-linux-gnu",
