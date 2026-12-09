@@ -1,0 +1,33 @@
+name: Native artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Branch that receives the xfetch-artifacts.json updates
+        required: false
+        default: dev
+        type: string
+  push:
+    branches: [dev]
+    paths:
+      - 'plugins/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/native-artifacts.yml'
+
+concurrency:
+  group: native-artifacts-${{ github.repository }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.head_commit == null || !contains(github.event.head_commit.message, '[native-artifacts]') }}
+    permissions:
+      contents: write
+    uses: xfetch-cli/.github/.github/workflows/native-artifacts.yml@main
+    with:
+      target_branch: ${{ github.event.inputs.target_branch || 'dev' }}
