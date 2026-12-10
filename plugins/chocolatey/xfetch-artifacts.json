@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-chocolatey-v0.2.0/chocolatey-x86_64-pc-windows-msvc",
-      "sha256": "e120f473a4b1c00e515496bff71c4044fa4764bd5c1b09357fbd047c1efffb79"
+      "sha256": "1eaacd6ab33b53015394ef520dda4077fbaf9544c7adff09ee99a3fb3eb01f15"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-chocolatey-v0.2.0/chocolatey-x86_64-unknown-linux-gnu",

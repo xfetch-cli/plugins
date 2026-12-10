@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-music-player-v0.2.0/music-player-x86_64-pc-windows-msvc",
-      "sha256": "f55530a0e6760354cb62a6764e751a45e40d966e3b6bca4603b819954c90a989"
+      "sha256": "8124baf4ab2eacfdaaf349b94c650907357a040b32884cfc92dd0143b26c91da"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-music-player-v0.2.0/music-player-x86_64-unknown-linux-gnu",

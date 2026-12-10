@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Native artifact publishing is now immutable and version-aware: the plan
+  skips addons whose sidecar already pins every target for the current
+  version, existing release assets are reused instead of rebuilt or
+  overwritten, sidecar-only pushes no longer re-trigger the build workflow,
+  and a scheduled `Verify native artifacts` workflow checks every published
+  asset against its sidecar.
+- Refreshed the Windows SHA-256 digests to match the assets currently
+  published by the previous workflow runs.
+
 ## 2026-12-09 — Native prebuilt artifacts
 
 - Added `xfetch-artifacts.json` to every native plugin. Each repository owns

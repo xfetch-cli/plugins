@@ -8,8 +8,15 @@
 #
 #   plan      discover native addons and emit the build matrix
 #   release   ensure one GitHub release per addon/version exists
-#   build     build one addon on one runner and upload the asset
+#   build     build one addon on one runner or reuse an existing asset
 #   finalize  write asset URLs + digests back into the sidecars on TARGET_BRANCH
+#   verify    download every published asset and compare it with its sidecar
+#
+# Published assets are immutable: a version tag is built once, later runs reuse
+# the existing asset instead of rebuilding or overwriting it, and the plan
+# skips addons whose sidecar already pins every platform for the current
+# version. Manual runs can set FORCE=1 (`repair: true` in the workflow) to
+# re-download published assets and refresh their digests.
 #
 # Manifests are updated on TARGET_BRANCH. Protected branches such as main
 # receive the sidecar changes through a pull request opened by the bot; dev
@@ -20,6 +27,7 @@ IFS=$'\n\t'
 REPO_DIR="${REPO_DIR:?REPO_DIR is required}"
 REPO_SLUG="${REPO_SLUG:?REPO_SLUG is required}"
 TARGET_BRANCH="${TARGET_BRANCH:-main}"
+FORCE="${FORCE:-0}"
 BUILD_SHA="${BUILD_SHA:-$(git -C "$REPO_DIR" rev-parse HEAD)}"
 ACTION="${1:?usage: native-artifacts.sh plan|release|build|finalize}"
 TMP="${RUNNER_TEMP:-/tmp}/native-artifacts"
@@ -60,13 +68,15 @@ sha256_file() {
 
 # Prints a compact JSON array of native addons found in REPO_DIR.
 discover() {
-    python3 - "$REPO_DIR" <<'PY'
+    PLATFORMS_JSON="$PLATFORMS_JSON" python3 - "$REPO_DIR" <<'PY'
 import json
+import os
 import sys
 import tomllib
 from pathlib import Path
 
 root = Path(sys.argv[1]).resolve()
+platforms = json.loads(os.environ["PLATFORMS_JSON"])
 addons = []
 for sidecar in sorted(root.rglob("xfetch-artifacts.json")):
     if ".git" in sidecar.parts:
@@ -91,6 +101,14 @@ for sidecar in sorted(root.rglob("xfetch-artifacts.json")):
             f"{cargo_path}: package {name!r} does not match "
             f"'{prefix}{directory.name}'"
         )
+    artifacts = document.get("artifacts", {})
+    tag_fragment = f"/native-{directory.name}-v{version}/"
+    published = all(
+        isinstance(artifacts.get(platform["triple"]), dict)
+        and tag_fragment in str(artifacts[platform["triple"]].get("url", ""))
+        and len(str(artifacts[platform["triple"]].get("sha256", ""))) == 64
+        for platform in platforms
+    )
     addons.append(
         {
             "name": directory.name,
@@ -101,6 +119,7 @@ for sidecar in sorted(root.rglob("xfetch-artifacts.json")):
             "dir": str(directory.relative_to(root)),
             "sidecar": str(sidecar.relative_to(root)),
             "tag": f"native-{directory.name}-v{version}",
+            "published": published,
         }
     )
 addons.sort(key=lambda addon: addon["name"])
@@ -111,6 +130,9 @@ PY
 plan() {
     local addons builds count
     addons="$(discover)" || { error "native addon discovery failed"; return 1; }
+    if [ "$FORCE" != "1" ]; then
+        addons="$(jq -c 'map(select(.published != true))' <<<"$addons")"
+    fi
     count="$(jq 'length' <<<"$addons")"
     builds="$(jq -c --argjson platforms "$PLATFORMS_JSON" \
         '[.[] as $addon | $platforms[] |
@@ -133,7 +155,7 @@ plan() {
         fi
     } >> "$GITHUB_OUTPUT"
 
-    note "Discovered $count native addon(s); ${count} x 5 runner builds."
+    note "Discovered $count native addon(s) needing publication; ${count} x 5 runner builds."
 }
 
 release() {
@@ -168,42 +190,100 @@ build() {
     local ext="${EXT:-}"
     local asset="${ASSET:?ASSET is required}"
     local target="${TARGET:-}"
-    local binary_path sha asset_path
+    local binary_path sha asset_path asset_exists=0
 
     mkdir -p "$SHAS_DIR" "$TMP"
-    if [ -n "$target" ]; then
-        note "Building $name for $triple ($crate, cross target $target)."
-        if ! (cd "$REPO_DIR" && cargo build --release --locked --target "$target" -p "$crate"); then
-            error "$name: cargo build failed for $triple"
-            return 1
-        fi
-        binary_path="$REPO_DIR/target/$target/release/${binary}${ext}"
-    else
-        note "Building $name for $triple ($crate)."
-        if ! (cd "$REPO_DIR" && cargo build --release --locked -p "$crate"); then
-            error "$name: cargo build failed for $triple"
-            return 1
-        fi
-        binary_path="$REPO_DIR/target/release/${binary}${ext}"
-    fi
-    if [ ! -f "$binary_path" ]; then
-        error "$name: built binary not found at $binary_path"
-        return 1
+    if gh release view "$tag" --repo "$REPO_SLUG" --json assets --jq '.assets[].name' 2>/dev/null \
+        | grep -qx "$asset"; then
+        asset_exists=1
     fi
 
     asset_path="$TMP/$asset"
-    cp "$binary_path" "$asset_path"
+    if [ "$asset_exists" -eq 1 ]; then
+        # Published assets are immutable. Reuse the existing bytes and only
+        # refresh the sidecar digest so a re-run can repair drift without
+        # rebuilding or overwriting the release.
+        note "Reusing published $name for $triple from $tag."
+        rm -f "$asset_path"
+        if ! gh release download "$tag" --repo "$REPO_SLUG" \
+            --pattern "$asset" --dir "$TMP" --clobber; then
+            error "$name: failed to download existing asset $asset from $tag"
+            return 1
+        fi
+    else
+        if [ -n "$target" ]; then
+            note "Building $name for $triple ($crate, cross target $target)."
+            if ! (cd "$REPO_DIR" && cargo build --release --locked --target "$target" -p "$crate"); then
+                error "$name: cargo build failed for $triple"
+                return 1
+            fi
+            binary_path="$REPO_DIR/target/$target/release/${binary}${ext}"
+        else
+            note "Building $name for $triple ($crate)."
+            if ! (cd "$REPO_DIR" && cargo build --release --locked -p "$crate"); then
+                error "$name: cargo build failed for $triple"
+                return 1
+            fi
+            binary_path="$REPO_DIR/target/release/${binary}${ext}"
+        fi
+        if [ ! -f "$binary_path" ]; then
+            error "$name: built binary not found at $binary_path"
+            return 1
+        fi
+        cp "$binary_path" "$asset_path"
+    fi
+
     if ! sha="$(sha256_file "$asset_path")"; then
         error "$name: failed to hash $asset_path"
         return 1
     fi
     printf '%s  %s\n' "$sha" "$asset" > "$SHAS_DIR/${asset}.sha"
 
-    if ! gh release upload "$tag" "$asset_path" --repo "$REPO_SLUG" --clobber; then
-        error "$name: failed to upload $asset to $tag"
-        return 1
+    if [ "$asset_exists" -eq 0 ]; then
+        # Never clobber a published asset: a changed binary needs a new
+        # version tag. If the upload races another job, fail instead of
+        # silently replacing bytes.
+        if ! gh release upload "$tag" "$asset_path" --repo "$REPO_SLUG"; then
+            error "$name: failed to upload $asset to $tag"
+            return 1
+        fi
     fi
     note "$name $triple: $sha"
+}
+
+verify() {
+    local sidecar triple url sha actual tmp failures=0 checked=0
+    mkdir -p "$TMP"
+    while IFS= read -r sidecar; do
+        [ -n "$sidecar" ] || continue
+        while IFS=$'\t' read -r triple url sha; do
+            [ -n "$url" ] || continue
+            checked=$((checked + 1))
+            tmp="$TMP/verify-${checked}.bin"
+            rm -f "$tmp"
+            if ! curl -fsSL --retry 3 --max-time 300 "$url" -o "$tmp"; then
+                error "failed to download $triple artifact for $sidecar: $url"
+                failures=$((failures + 1))
+                continue
+            fi
+            if ! actual="$(sha256_file "$tmp")"; then
+                failures=$((failures + 1))
+                rm -f "$tmp"
+                continue
+            fi
+            rm -f "$tmp"
+            if [ "$actual" != "$sha" ]; then
+                error "SHA-256 mismatch for $sidecar ($triple): sidecar=$sha actual=$actual"
+                failures=$((failures + 1))
+            fi
+        done < <(jq -r '.artifacts // {} | to_entries[] | [.key, .value.url, .value.sha256] | @tsv' "$sidecar")
+    done < <(find "$REPO_DIR" -name 'xfetch-artifacts.json' -not -path '*/.git/*' | sort)
+
+    note "Verified ${checked} artifact(s)."
+    if [ "$failures" -ne 0 ]; then
+        error "${failures} artifact verification failure(s)"
+        return 1
+    fi
 }
 
 finalize() {
@@ -402,6 +482,7 @@ case "$ACTION" in
     release) release ;;
     build) build ;;
     finalize) finalize ;;
+    verify) verify ;;
     *)
         error "unknown action '$ACTION'"
         exit 2
