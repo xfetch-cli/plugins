@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-display-resolution-v0.2.1/display-resolution-x86_64-pc-windows-msvc",
-      "sha256": "9097fd184b95b681a39a39e164f3f22309d7c6d052ae56209a8ce9d18751fd53"
+      "sha256": "4aa4b1e4501045e4d41563a1523b4d5a76c1f10c48f294ccdd2e41dff5271b87"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-display-resolution-v0.2.1/display-resolution-x86_64-unknown-linux-gnu",

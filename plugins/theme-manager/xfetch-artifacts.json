@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-manager-v0.2.1/theme-manager-x86_64-pc-windows-msvc",
-      "sha256": "9435275ffa1159d9b9ad61e8b19c1798d7040b2493c45181a160c6ef9939058a"
+      "sha256": "cc6cfb94df2146fd2d8f19cd3a27775469baf9cc5a551214ead44b5037820e24"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-theme-manager-v0.2.1/theme-manager-x86_64-unknown-linux-gnu",

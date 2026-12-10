@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-x86_64-pc-windows-msvc",
-      "sha256": "50193f3f961cce08030dc6586ef89bf4b0794c5212afc9b2c465bb16a74d3369"
+      "sha256": "313a8b4a21587a0afc5e70da0c91e40cb99c1edcc571a31db89055e456ec152f"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-langs-v0.2.0/langs-x86_64-unknown-linux-gnu",

@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-gauges-v0.2.1/gauges-x86_64-pc-windows-msvc",
-      "sha256": "f1f651a473979723e7f6b7b22be0714e2f2f8d838352c72276ab36e740f3fb42"
+      "sha256": "970ecc0cb33f474f265d016a8ff553c4d896ff68ba1d7a3efda66ee0344a6aaa"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-gauges-v0.2.1/gauges-x86_64-unknown-linux-gnu",

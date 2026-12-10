@@ -8,10 +8,16 @@ on:
         required: false
         default: main
         type: string
+      repair:
+        description: Re-download published assets and refresh sidecar digests
+        required: false
+        default: false
+        type: boolean
   push:
     branches: [main]
     paths:
       - 'plugins/**'
+      - '!plugins/**/xfetch-artifacts.json'
       - 'Cargo.toml'
       - 'Cargo.lock'
       - '.github/workflows/native-artifacts.yml'
@@ -45,6 +51,7 @@ jobs:
         env:
           REPO_DIR: ${{ github.workspace }}
           REPO_SLUG: ${{ github.repository }}
+          FORCE: ${{ github.event.inputs.repair == 'true' && '1' || '0' }}
         run: bash scripts/native-artifacts.sh plan
 
   build:

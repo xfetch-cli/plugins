@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-timezone-v0.2.0/timezone-x86_64-pc-windows-msvc",
-      "sha256": "1c8808ec1c9dbd436a9950673d6520d1c0a3407950fdf5ad31ee4c4b1504914c"
+      "sha256": "7b2cebf216f77c6d7db4e11ba9e7abbf4151f2eca55c73928458f743912c6e1e"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-timezone-v0.2.0/timezone-x86_64-unknown-linux-gnu",

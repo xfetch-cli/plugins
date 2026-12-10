@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-animate-logo-v0.2.0/animate-logo-x86_64-pc-windows-msvc",
-      "sha256": "b47fd53a5b77cafd59837af41ae6e38a5e5d903208b92ae102cef2e435c514e8"
+      "sha256": "11c66f9568dbdde9cb88a5a077b4c89775b30af6be741a06255fa0f54b81bcdf"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-animate-logo-v0.2.0/animate-logo-x86_64-unknown-linux-gnu",

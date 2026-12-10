@@ -16,7 +16,7 @@
     },
     "x86_64-pc-windows-msvc": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-docker-v0.2.0/docker-x86_64-pc-windows-msvc",
-      "sha256": "65cafa220bbacf22d95ecac7bcb15e3ff0668c406fbea8d8c0ae4867ddfaee39"
+      "sha256": "99f55af349eb54a066ab65b32a8ae2331d654aca78f0cf26fcacc809a7ebbbef"
     },
     "x86_64-unknown-linux-gnu": {
       "url": "https://github.com/xfetch-cli/plugins/releases/download/native-docker-v0.2.0/docker-x86_64-unknown-linux-gnu",
